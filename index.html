@@ -4,132 +4,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5262e">
-  <title>Guro-Guro - Beranda</title>
+  <meta name="theme-color" content="#e50914">
+  <title>Guro-Guro</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">GURO-GURO</a>
-    <a class="header-link" id="headerAccount" href="login.html">Masuk</a>
-  </header>
-
-  <main class="page">
-    <section id="guestView">
-      <div class="hero">
-        <span class="eyebrow">PLAY · CHAT · CONNECT</span>
-        <h1>Temukan teman baru di Guro-Guro!</h1>
-        <p>Ngobrol santai, bergabung dengan komunitas, dan mabar bersama.</p>
-        <a class="btn" href="daftar.html">Daftar Sekarang →</a>
-        <a class="btn btn-light" href="login.html">Sudah punya akun? Masuk</a>
+  <div class="page">
+    <header class="header">
+      <div class="container flex-between">
+        <a href="index.html" class="logo">GURO-GURO</a>
+        <div id="guestActions" class="header-actions">
+          <a class="btn btn-secondary btn-small" href="login.html">Masuk</a>
+          <a class="btn btn-primary btn-small" href="daftar.html">Daftar</a>
+        </div>
+        <div id="userActions" class="header-actions hidden">
+          <span id="headerUsername"></span>
+        </div>
       </div>
+    </header>
 
-      <h2>Jelajahi Guro-Guro</h2>
-      <div class="grid">
-        <article class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3>Ngobrol Santai</h3>
-          <p>Berbagi cerita dan bertemu teman baru.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">🎮</div>
-          <h3>Mabar Bersama</h3>
-          <p>Cari teman bermain game favoritmu.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">🤝</div>
-          <h3>Komunitas</h3>
-          <p>Temukan orang dengan minat yang sama.</p>
-        </article>
-      </div>
-    </section>
+    <main class="container">
+      <!-- HALAMAN PENGUNJUNG -->
+      <section id="guestPage">
+        <div class="section hero">
+          <h1>Selamat datang di Guro-Guro!</h1>
+          <p>Temukan teman, ngobrol, bermain, dan bangun komunitas bersama.</p>
+          <div class="flex mt-2">
+            <a href="daftar.html" class="btn btn-secondary">Gabung Sekarang</a>
+            <a href="login.html" class="btn btn-secondary">Masuk</a>
+          </div>
+        </div>
 
-    <section id="userView" class="hidden">
-      <div class="hero">
-        <span class="eyebrow">SELAMAT DATANG</span>
-        <h1>Halo, <span id="userName">Pengguna</span>!</h1>
-        <p>Selamat datang kembali di Guro-Guro.</p>
-      </div>
+        <section class="section">
+          <h2 class="section-title">Jelajahi Guro-Guro</h2>
+          <div class="grid">
+            <article class="card">
+              <h3 class="card-title">🎮 Room Mabar</h3>
+              <p class="card-description">Cari teman bermain game favoritmu.</p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">☕ Room Ngobrol</h3>
+              <p class="card-description">Berbincang dan berbagi cerita.</p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">🤝 Cari Teman</h3>
+              <p class="card-description">Kenalan dengan orang-orang baru.</p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">🌐 Komunitas</h3>
+              <p class="card-description">Temukan komunitas sesuai minatmu.</p>
+            </article>
+          </div>
+        </section>
+      </section>
 
-      <h2>Jelajahi Guro-Guro</h2>
-      <div class="grid">
-        <article class="feature-card">
-          <div class="feature-icon">🎙️</div>
-          <h3>Room</h3>
-          <p>Tempat ngobrol dan bermain bersama.</p>
-          <span class="coming-soon">Segera hadir</span>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">🛍️</div>
-          <h3>Toko</h3>
-          <p>Temukan skin dan item Guro-Guro.</p>
-          <span class="coming-soon">Segera hadir</span>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">👤</div>
-          <h3>Profil</h3>
-          <p id="userEmail"></p>
-          <button class="btn btn-small" id="logoutBtn">Keluar</button>
-        </article>
-      </div>
-    </section>
-  </main>
+      <!-- HALAMAN PENGGUNA -->
+      <section id="userPage" class="hidden">
+        <section id="homePage">
+          <div class="section hero">
+            <h2>Halo, <span id="welcomeName">Pengguna</span>!</h2>
+            <p>Selamat datang kembali di Guro-Guro.</p>
+          </div>
 
-  <footer class="footer">
-    Guro-Guro © 2026
-  </footer>
+          <section class="section">
+            <h2 class="section-title">Menu Guro-Guro</h2>
+            <div class="grid">
+              <article class="card">
+                <h3 class="card-title">🎮 Room Mabar</h3>
+                <p class="card-description">Bermain bersama teman.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">☕ Room Ngobrol</h3>
+                <p class="card-description">Ngobrol santai bersama pengguna lain.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">🤝 Teman</h3>
+                <p class="card-description">Temukan teman baru.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">🌐 Komunitas</h3>
+                <p class="card-description">Bergabung dengan komunitas.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">🎁 Toko</h3>
+                <p class="card-description">Lihat skin dan item Guro-Guro.</p>
+              </article>
+              <article class="card">
+                <h3 class="card-title">💬 Chat</h3>
+                <p class="card-description">Percakapan pribadi.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="explorePage" class="section hidden">
+          <h2 class="section-title">Jelajahi</h2>
+          <div class="card">
+            <p>Temukan room, teman, dan komunitas.</p>
+            <p class="text-muted mt-1">Fitur penjelajahan akan dikembangkan berikutnya.</p>
+          </div>
+        </section>
+
+        <section id="chatPage" class="section hidden">
+          <h2 class="section-title">Chat</h2>
+          <div class="empty-state">
+            <p>Belum ada percakapan.</p>
+          </div>
+        </section>
+
+        <section id="profilePage" class="section hidden">
+          <div class="profile-header card">
+            <div class="avatar avatar-large"></div>
+            <h2 class="profile-name" id="profileName">Pengguna</h2>
+            <p class="profile-id" id="profileId"></p>
+            <p class="text-muted" id="profileEmail"></p>
+          </div>
+
+          <div class="card mt-2">
+            <h3 class="card-title">Informasi Akun</h3>
+            <p id="profilePhone" class="text-muted mt-1"></p>
+            <p id="profileJoined" class="text-muted mt-1"></p>
+          </div>
+
+          <button id="logoutBtn" class="btn btn-secondary btn-block mt-2">
+            Keluar dari Akun
+          </button>
+        </section>
+
+        <nav class="navbar">
+          <a href="#" class="nav-item active" data-page="homePage">⌂<br>Beranda</a>
+          <a href="#" class="nav-item" data-page="explorePage">⌕<br>Jelajahi</a>
+          <a href="#" class="nav-item" data-page="chatPage">▢<br>Chat</a>
+          <a href="#" class="nav-item" data-page="profilePage">♙<br>Profil</a>
+        </nav>
+      </section>
+
+      <p id="pageMessage" class="message" role="status" aria-live="polite"></p>
+    </main>
+  </div>
 
   <script>
     const SUPABASE_URL = "https://ccvyeinfpgryclfydvdz.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const guestView = document.getElementById("guestView");
-    const userView = document.getElementById("userView");
-    const headerAccount = document.getElementById("headerAccount");
+    const guestPage = document.getElementById("guestPage");
+    const userPage = document.getElementById("userPage");
+    const guestActions = document.getElementById("guestActions");
+    const userActions = document.getElementById("userActions");
+    const pageMessage = document.getElementById("pageMessage");
 
-    function renderUser(user) {
-      if (!user) {
-        guestView.classList.remove("hidden");
-        userView.classList.add("hidden");
-        headerAccount.textContent = "Masuk";
-        headerAccount.href = "login.html";
-        return;
-      }
+    let currentUserId = null;
 
-      guestView.classList.add("hidden");
-      userView.classList.remove("hidden");
-      headerAccount.textContent = "Akun aktif";
-      headerAccount.href = "#userView";
-
-      document.getElementById("userName").textContent =
-        user.user_metadata?.username || "Pengguna";
-
-      document.getElementById("userEmail").textContent =
-        user.email || "";
+    function showMessage(text, error = false) {
+      pageMessage.textContent = text || "";
+      pageMessage.style.color = error ? "var(--danger)" : "var(--success)";
     }
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      const { error } = await db.auth.signOut();
+    function showPage(pageId) {
+      ["homePage", "explorePage", "chatPage", "profilePage"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== pageId);
+      });
+
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", item.dataset.page === pageId);
+      });
+    }
+
+    async function showUser(user) {
+      if (!user) return;
+
+      currentUserId = user.id;
+      guestPage.classList.add("hidden");
+      userPage.classList.remove("hidden");
+      guestActions.classList.add("hidden");
+      userActions.classList.remove("hidden");
+
+      let username = user.user_metadata?.username || "Pengguna";
+      let phone = user.user_metadata?.phone || "-";
+      let joined = user.created_at
+        ? new Date(user.created_at).toLocaleDateString("id-ID")
+        : "-";
+
+      const { data: profile, error } = await db
+        .from("profiles")
+        .select("username, phone, display_name, created_at")
+        .eq("id", user.id)
+        .maybeSingle();
+
       if (error) {
-        alert(error.message);
+        console.error("Gagal mengambil profil:", error.message);
+      }
+
+      if (profile) {
+        username = profile.display_name || profile.username || username;
+        phone = profile.phone || phone;
+        joined = profile.created_at
+          ? new Date(profile.created_at).toLocaleDateString("id-ID")
+          : joined;
+      }
+
+      if (currentUserId !== user.id) return;
+
+      document.getElementById("welcomeName").textContent = username;
+      document.getElementById("headerUsername").textContent = username;
+      document.getElementById("profileName").textContent = username;
+      document.getElementById("profileId").textContent = "ID: " + user.id;
+      document.getElementById("profileEmail").textContent = user.email || "-";
+      document.getElementById("profilePhone").textContent = "Nomor HP: " + phone;
+      document.getElementById("profileJoined").textContent = "Bergabung: " + joined;
+
+      showPage("homePage");
+    }
+
+    function showGuest() {
+      currentUserId = null;
+      userPage.classList.add("hidden");
+      guestPage.classList.remove("hidden");
+      guestActions.classList.remove("hidden");
+      userActions.classList.add("hidden");
+    }
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", event => {
+        event.preventDefault();
+        showPage(item.dataset.page);
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const button = document.getElementById("logoutBtn");
+      button.disabled = true;
+      button.textContent = "Keluar...";
+
+      const { error } = await db.auth.signOut();
+
+      button.disabled = false;
+      button.textContent = "Keluar dari Akun";
+
+      if (error) {
+        showMessage(error.message, true);
         return;
       }
-      renderUser(null);
+
+      showGuest();
+      showMessage("Kamu berhasil keluar.");
     });
 
     db.auth.onAuthStateChange((event, session) => {
-      renderUser(session?.user || null);
+      if (session?.user) {
+        showUser(session.user);
+      } else {
+        showGuest();
+      }
     });
 
-    db.auth.getSession().then(({ data, error }) => {
+    (async () => {
+      const { data, error } = await db.auth.getSession();
+
       if (error) {
-        console.error(error);
+        showMessage("Gagal memeriksa sesi akun. Silakan muat ulang halaman.", true);
         return;
       }
-      renderUser(data.session?.user || null);
-    });
+
+      if (data.session?.user) {
+        await showUser(data.session.user);
+      } else {
+        showGuest();
+      }
+    })();
   </script>
 </body>
 </html>
