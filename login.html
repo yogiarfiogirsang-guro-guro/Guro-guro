@@ -4,106 +4,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5262e">
-  <title>Masuk - Guro-Guro</title>
+  <meta name="theme-color" content="#e50914">
+  <title>Login - Guro-Guro</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <main class="auth-page">
-    <a class="brand auth-brand" href="index.html">GURO-GURO</a>
+  <main class="container page">
+    <div class="section text-center">
+      <a href="index.html" class="logo">GURO-GURO</a>
+      <h2 class="mt-2">Selamat Datang Kembali</h2>
+      <p class="text-muted">Masuk ke akun Guro-Guro kamu.</p>
+    </div>
 
-    <section class="auth-card">
-      <h1>Selamat Datang</h1>
-      <p class="muted">Masuk ke akun Guro-Guro kamu.</p>
+    <section class="card">
+      <form id="formLogin">
+        <div class="form-group">
+          <label class="form-label" for="email">Alamat email</label>
+          <input class="input" id="email" type="email"
+            placeholder="Masukkan email" autocomplete="email" required>
+        </div>
 
-      <form id="loginForm">
-        <label for="email">Alamat email</label>
-        <input id="email" type="email"
-          placeholder="nama@email.com" autocomplete="email" required>
+        <div class="form-group">
+          <label class="form-label" for="password">Kata sandi</label>
+          <input class="input" id="password" type="password"
+            placeholder="Masukkan kata sandi"
+            autocomplete="current-password" required>
+        </div>
 
-        <label for="password">Kata sandi</label>
-        <input id="password" type="password"
-          placeholder="Masukkan kata sandi"
-          autocomplete="current-password" required>
-
-        <button class="btn btn-block" id="loginBtn" type="submit">
+        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">
           Masuk
         </button>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
       </form>
 
-      <button class="text-button" id="forgotBtn" type="button">
-        Lupa kata sandi?
-      </button>
-
-      <div id="message" class="notice hidden" role="status"></div>
-
-      <p class="auth-footer">
-        Belum punya akun? <a href="daftar.html">Daftar sekarang</a>
-      </p>
+      <div class="text-center mt-2">
+        <button class="btn btn-secondary btn-block" id="forgotBtn" type="button">
+          Lupa kata sandi?
+        </button>
+      </div>
     </section>
+
+    <div class="text-center mt-2">
+      <p class="text-muted">Belum punya akun?
+        <a href="daftar.html" class="text-primary">Daftar sekarang</a>
+      </p>
+      <p class="mt-2">
+        <a href="index.html" class="text-muted">Kembali ke Beranda</a>
+      </p>
+    </div>
   </main>
 
   <script>
     const SUPABASE_URL = "https://ccvyeinfpgryclfydvdz.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
-    const WEBSITE_URL =
-      "https://yogiarfiogirsang-guro-guro.github.io/Guro-guro/";
-
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginBtn");
-    const message = document.getElementById("message");
 
-    function showMessage(text, success = false) {
+    const form = document.getElementById("formLogin");
+    const button = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+    const forgotBtn = document.getElementById("forgotBtn");
+
+    function showMessage(text, error = false) {
       message.textContent = text;
-      message.className = "notice " + (success ? "success" : "error");
+      message.style.color = error ? "var(--danger)" : "var(--success)";
     }
 
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const email = document.getElementById("email").value.trim().toLowerCase();
+      const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
 
       button.disabled = true;
-      button.textContent = "Memeriksa akun...";
+      button.textContent = "Memeriksa...";
+      showMessage("");
 
       try {
-        const { data, error } = await db.auth.signInWithPassword({
+        const { error } = await db.auth.signInWithPassword({
           email,
           password
         });
 
         if (error) throw error;
 
-        showMessage("Login berhasil. Mengarahkan ke beranda...", true);
-        window.location.replace(WEBSITE_URL);
+        showMessage("Login berhasil. Membuka Guro-Guro...");
+        window.location.replace("index.html");
 
       } catch (error) {
-        showMessage(error.message || "Login gagal. Periksa email dan kata sandi.");
+        showMessage("Login gagal. Periksa email dan kata sandi kamu, lalu coba lagi.", true);
       } finally {
         button.disabled = false;
         button.textContent = "Masuk";
       }
     });
 
-    document.getElementById("forgotBtn").addEventListener("click", async () => {
-      const email = document.getElementById("email").value.trim().toLowerCase();
+    forgotBtn.addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
 
       if (!email) {
-        showMessage("Masukkan email terlebih dahulu.");
+        showMessage("Masukkan alamat email terlebih dahulu.", true);
+        document.getElementById("email").focus();
         return;
       }
 
-      const { error } = await db.auth.resetPasswordForEmail(email, {
-        redirectTo: WEBSITE_URL
-      });
+      forgotBtn.disabled = true;
+      forgotBtn.textContent = "Mengirim...";
+      showMessage("");
 
-      if (error) {
-        showMessage(error.message);
-      } else {
-        showMessage("Jika email terdaftar, tautan pemulihan kata sandi akan dikirim. Periksa kotak masuk dan Spam.", true);
+      try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+          redirectTo: "https://yogiarfiogirsang-guro-guro.github.io/Guro-guro/"
+        });
+
+        if (error) throw error;
+
+        showMessage("Jika email terdaftar, tautan pemulihan kata sandi akan dikirim. Periksa kotak masuk email kamu.");
+      } catch (error) {
+        showMessage(error.message || "Gagal mengirim email pemulihan.", true);
+      } finally {
+        forgotBtn.disabled = false;
+        forgotBtn.textContent = "Lupa kata sandi?";
       }
     });
   </script>
