@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,19 +15,18 @@ body{margin:0;background:#f5f5f7;color:#222;font-family:Arial,sans-serif}
 header{background:#e5262e;color:white;padding:22px;border-radius:0 0 20px 20px}
 .brand{font-size:25px;font-weight:bold}
 .subtitle{font-size:13px;margin-top:6px}
-main{padding:20px}
-.card{background:white;padding:20px;border-radius:15px;margin-top:20px}
+main{padding:20px;padding-bottom:90px}
+.card,.room{background:white;padding:18px;border-radius:15px;margin-top:15px}
 input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-button{padding:12px 18px;border:0;border-radius:9px;background:#e5262e;color:white;font-weight:bold;cursor:pointer}
-.secondary{background:#eee;color:#333}
+button{padding:13px 18px;border:0;border-radius:9px;background:#e5262e;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
 .full{width:100%;margin-top:12px}
-.hidden{display:none}
-.message{font-size:13px;margin-top:14px;line-height:1.5}
-.room{background:white;padding:16px;margin:12px 0;border-radius:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #eee}
-nav button{background:none;color:#777;padding:5px}
+.secondary{background:#eee;color:#333}
+.hidden{display:none!important}
+.message{font-size:13px;margin-top:14px;line-height:1.5;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 3px;border-top:1px solid #eee}
+nav button{background:none;color:#777;padding:5px;font-size:12px}
 nav button.active{color:#e5262e}
-#app{padding-bottom:75px}
 </style>
 </head>
 
@@ -39,9 +39,7 @@ nav button.active{color:#e5262e}
 
 <main>
 
-<!-- HALAMAN AUTH -->
 <section id="auth">
-
 <div class="card">
 <h2 id="formTitle">Selamat Datang!</h2>
 <p id="formSubtitle">Masuk ke akun Guro-Guro kamu.</p>
@@ -51,32 +49,30 @@ nav button.active{color:#e5262e}
 </div>
 
 <input id="email" type="email" placeholder="Alamat email">
-<input id="password" type="password" placeholder="Password (minimal 6 karakter)">
+<input id="password" type="password" placeholder="Password minimal 6 karakter">
 
 <button class="full" id="submitBtn">Masuk</button>
-
-<button class="full secondary" id="switchBtn">
-Belum punya akun? Daftar
-</button>
+<button class="full secondary" id="switchBtn">Belum punya akun? Daftar</button>
 
 <div id="message" class="message"></div>
 </div>
-
 </section>
 
-<!-- HALAMAN APLIKASI -->
 <section id="app" class="hidden">
 
 <div id="homePage">
 <h2>Selamat datang di Guro-Guro!</h2>
+
 <div class="room">
 <h3>🎮 Mabar Mobile Legends</h3>
 <p>Temukan teman bermain.</p>
 </div>
+
 <div class="room">
 <h3>☕ Santai dan ngobrol</h3>
 <p>Berbagi cerita bersama teman.</p>
 </div>
+
 <div class="room">
 <h3>🤝 Cari teman baru</h3>
 <p>Bangun pertemanan baru.</p>
@@ -113,13 +109,14 @@ Belum punya akun? Daftar
 </nav>
 
 </section>
-
 </main>
 
 <script>
-// KONEKSI SUPABASE
-const SUPABASE_URL = "https://ccvyeinfpgryclfydvdz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
+const SUPABASE_URL =
+"https://ccvyeinfpgryclfydvdz.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -127,12 +124,13 @@ const db = window.supabase.createClient(
 );
 
 let isRegister = false;
+let busy = false;
 
 const auth = document.getElementById("auth");
 const app = document.getElementById("app");
 const message = document.getElementById("message");
 
-function showMessage(text, error = false) {
+function showMessage(text, error=false) {
   message.style.color = error ? "#d52222" : "#16833b";
   message.textContent = text;
 }
@@ -144,26 +142,29 @@ function setAuthMode(register) {
     register ? "Buat Akun" : "Selamat Datang!";
 
   document.getElementById("formSubtitle").textContent =
-    register ? "Daftar akun Guro-Guro." : "Masuk ke akun Guro-Guro kamu.";
+    register ? "Daftar akun Guro-Guro." :
+    "Masuk ke akun Guro-Guro kamu.";
 
-  document.getElementById("usernameBox").classList.toggle(
-    "hidden", !register
-  );
+  document.getElementById("usernameBox")
+    .classList.toggle("hidden", !register);
 
   document.getElementById("submitBtn").textContent =
     register ? "Daftar Sekarang" : "Masuk";
 
   document.getElementById("switchBtn").textContent =
-    register ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+    register ? "Sudah punya akun? Masuk" :
+    "Belum punya akun? Daftar";
 
   showMessage("");
 }
 
 document.getElementById("switchBtn").onclick = () => {
-  setAuthMode(!isRegister);
+  if (!busy) setAuthMode(!isRegister);
 };
 
 document.getElementById("submitBtn").onclick = async () => {
+  if (busy) return;
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const username = document.getElementById("username").value.trim();
@@ -180,19 +181,18 @@ document.getElementById("submitBtn").onclick = async () => {
     return showMessage("Nama pengguna wajib diisi.", true);
   }
 
+  busy = true;
   const btn = document.getElementById("submitBtn");
   btn.disabled = true;
   btn.textContent = "Memproses...";
 
   try {
     if (isRegister) {
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
+      const {data, error} = await db.auth.signUp({
+        email: email,
+        password: password,
         options: {
-          data: {
-            username: username
-          }
+          data: {username: username}
         }
       });
 
@@ -202,14 +202,17 @@ document.getElementById("submitBtn").onclick = async () => {
         showMessage("Pendaftaran berhasil!");
         await showApp(data.session.user);
       } else {
-        showMessage("Pendaftaran berhasil. Silakan periksa email untuk verifikasi.");
+        showMessage(
+          "Pendaftaran berhasil. Silakan periksa email untuk verifikasi."
+        );
       }
 
     } else {
-      const { data, error } = await db.auth.signInWithPassword({
-        email,
-        password
-      });
+      const {data, error} =
+        await db.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
 
       if (error) throw error;
 
@@ -219,8 +222,10 @@ document.getElementById("submitBtn").onclick = async () => {
   } catch (error) {
     showMessage(error.message, true);
   } finally {
+    busy = false;
     btn.disabled = false;
-    btn.textContent = isRegister ? "Daftar Sekarang" : "Masuk";
+    btn.textContent =
+      isRegister ? "Daftar Sekarang" : "Masuk";
   }
 };
 
@@ -234,7 +239,7 @@ async function showApp(user) {
     "Nama: " + (user.user_metadata?.username || "Pengguna");
 
   document.getElementById("profileEmail").textContent =
-    "Email: " + user.email;
+    "Email: " + (user.email || "-");
 
   document.getElementById("profileId").textContent =
     "ID: " + user.id;
@@ -243,14 +248,17 @@ async function showApp(user) {
 }
 
 function showPage(pageId) {
-  ["homePage", "explorePage", "chatPage", "profilePage"].forEach(id => {
+  ["homePage","explorePage","chatPage","profilePage"]
+  .forEach(id => {
     document.getElementById(id).classList.toggle(
       "hidden", id !== pageId
     );
   });
 
   document.querySelectorAll("nav button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.page === pageId);
+    btn.classList.toggle(
+      "active", btn.dataset.page === pageId
+    );
   });
 }
 
@@ -259,10 +267,10 @@ document.querySelectorAll("nav button").forEach(btn => {
 });
 
 document.getElementById("logoutBtn").onclick = async () => {
-  const { error } = await db.auth.signOut();
+  const {error} = await db.auth.signOut();
 
   if (error) {
-    alert(error.message);
+    showMessage(error.message, true);
     return;
   }
 
@@ -281,13 +289,17 @@ db.auth.onAuthStateChange((event, session) => {
 });
 
 (async () => {
-  const { data } = await db.auth.getSession();
+  const {data, error} = await db.auth.getSession();
 
-  if (data.session) {
+  if (error) {
+    showMessage(error.message, true);
+    return;
+  }
+
+  if (data.session?.user) {
     await showApp(data.session.user);
   }
 })();
-
 </script>
 
 </body>
