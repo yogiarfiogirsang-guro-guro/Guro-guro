@@ -3,118 +3,292 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guro-Guro</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f5f7;color:#222;font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:#e5262e;color:white;padding:20px;border-radius:0 0 22px 22px}
+body{margin:0;background:#f5f5f7;color:#222;font-family:Arial,sans-serif}
+header{background:#e5262e;color:white;padding:22px;border-radius:0 0 20px 20px}
 .brand{font-size:25px;font-weight:bold}
-.subtitle{font-size:13px;margin-top:5px}
-.search{margin-top:20px;background:white;color:#888;padding:14px;border-radius:12px}
-main{padding:18px}
-h2{font-size:19px}
-.section{display:flex;justify-content:space-between;align-items:center}
-.room{background:white;padding:15px;margin:12px 0;border-radius:15px;box-shadow:0 2px 8px #0000000a}
-.room-title{font-weight:bold;font-size:16px}
-.room-info{font-size:13px;color:#777;margin-top:8px}
-.live{color:#e5262e;font-size:12px;font-weight:bold}
-.join{background:#e5262e;color:white;border:0;padding:9px 17px;border-radius:9px;margin-top:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 3px;border-top:1px solid #eee}
-nav button{border:0;background:none;color:#777;font-size:12px}
-nav button.active{color:#e5262e;font-weight:bold}
+.subtitle{font-size:13px;margin-top:6px}
+main{padding:20px}
+.card{background:white;padding:20px;border-radius:15px;margin-top:20px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{padding:12px 18px;border:0;border-radius:9px;background:#e5262e;color:white;font-weight:bold;cursor:pointer}
+.secondary{background:#eee;color:#333}
+.full{width:100%;margin-top:12px}
+.hidden{display:none}
+.message{font-size:13px;margin-top:14px;line-height:1.5}
+.room{background:white;padding:16px;margin:12px 0;border-radius:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #eee}
+nav button{background:none;color:#777;padding:5px}
+nav button.active{color:#e5262e}
+#app{padding-bottom:75px}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="brand">GURO-GURO</div>
 <div class="subtitle">Temukan teman, cerita, dan komunitasmu.</div>
-<div class="search">⌕ Cari teman, room, atau komunitas...</div>
 </header>
 
 <main>
-<div class="section">
-<h2>Room aktif</h2>
-<span class="live">● LIVE</span>
+
+<!-- HALAMAN AUTH -->
+<section id="auth">
+
+<div class="card">
+<h2 id="formTitle">Selamat Datang!</h2>
+<p id="formSubtitle">Masuk ke akun Guro-Guro kamu.</p>
+
+<div id="usernameBox" class="hidden">
+<input id="username" placeholder="Nama pengguna">
 </div>
 
-<div class="room">
-<div class="room-title">🎮 Mabar Mobile Legends</div>
-<div class="room-info">Yogie dan 8 anggota lainnya</div>
-<button class="join">Gabung Room</button>
+<input id="email" type="email" placeholder="Alamat email">
+<input id="password" type="password" placeholder="Password (minimal 6 karakter)">
+
+<button class="full" id="submitBtn">Masuk</button>
+
+<button class="full secondary" id="switchBtn">
+Belum punya akun? Daftar
+</button>
+
+<div id="message" class="message"></div>
 </div>
 
+</section>
+
+<!-- HALAMAN APLIKASI -->
+<section id="app" class="hidden">
+
+<div id="homePage">
+<h2>Selamat datang di Guro-Guro!</h2>
 <div class="room">
-<div class="room-title">☕ Santai dan ngobrol</div>
-<div class="room-info">12 orang sedang bergabung</div>
-<button class="join">Gabung Room</button>
+<h3>🎮 Mabar Mobile Legends</h3>
+<p>Temukan teman bermain.</p>
+</div>
+<div class="room">
+<h3>☕ Santai dan ngobrol</h3>
+<p>Berbagi cerita bersama teman.</p>
+</div>
+<div class="room">
+<h3>🤝 Cari teman baru</h3>
+<p>Bangun pertemanan baru.</p>
+</div>
 </div>
 
-<div class="room">
-<div class="room-title">🤝 Cari teman baru</div>
-<div class="room-info">Temukan teman untuk berbagi cerita</div>
-<button class="join">Gabung Room</button>
+<div id="explorePage" class="hidden">
+<h2>Jelajahi</h2>
+<div class="room">Temukan teman baru</div>
+<div class="room">Temukan komunitas</div>
+<div class="room">Temukan room aktif</div>
 </div>
 
-<h2>Rekomendasi komunitas</h2>
-<div class="room">
-<div class="room-title">Komunitas Gamer Indonesia</div>
-<div class="room-info">Tempat berkumpul para gamer.</div>
+<div id="chatPage" class="hidden">
+<h2>Chat</h2>
+<div class="room">Belum ada percakapan.</div>
 </div>
-</main>
+
+<div id="profilePage" class="hidden">
+<h2>Profil Saya</h2>
+<div class="room">
+<p id="profileName"></p>
+<p id="profileEmail"></p>
+<p id="profileId"></p>
+</div>
+<button id="logoutBtn">Keluar</button>
+</div>
 
 <nav>
-<button class="active">⌂<br>Beranda</button>
-<button>⌕<br>Jelajahi</button>
-<button>▢<br>Chat</button>
-<button>♙<br>Profil</button>
+<button class="active" data-page="homePage">⌂<br>Beranda</button>
+<button data-page="explorePage">⌕<br>Jelajahi</button>
+<button data-page="chatPage">▢<br>Chat</button>
+<button data-page="profilePage">♙<br>Profil</button>
 </nav>
 
+</section>
+
+</main>
 
 <script>
-const halaman = {
-  Beranda: `
-    <h2>Selamat datang di Guro-Guro!</h2>
-    <p>Temukan teman dan komunitas baru.</p>
-  `,
-  Jelajahi: `
-    <h2>Jelajahi</h2>
-    <div class="room">Cari teman baru</div>
-    <div class="room">Temukan komunitas</div>
-    <div class="room">Temukan room aktif</div>
-  `,
-  Chat: `
-    <h2>Pesan</h2>
-    <div class="room">Belum ada percakapan.</div>
-  `,
-  Profil: `
-    <h2>Profil Saya</h2>
-    <div class="room">
-      <h3>Pengguna Guro-Guro</h3>
-      <p>ID: Belum terdaftar</p>
-      <p>Level: Pemula</p>
-    </div>
-  `
+// KONEKSI SUPABASE
+const SUPABASE_URL = "https://ccvyeinfpgryclfydvdz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let isRegister = false;
+
+const auth = document.getElementById("auth");
+const app = document.getElementById("app");
+const message = document.getElementById("message");
+
+function showMessage(text, error = false) {
+  message.style.color = error ? "#d52222" : "#16833b";
+  message.textContent = text;
+}
+
+function setAuthMode(register) {
+  isRegister = register;
+
+  document.getElementById("formTitle").textContent =
+    register ? "Buat Akun" : "Selamat Datang!";
+
+  document.getElementById("formSubtitle").textContent =
+    register ? "Daftar akun Guro-Guro." : "Masuk ke akun Guro-Guro kamu.";
+
+  document.getElementById("usernameBox").classList.toggle(
+    "hidden", !register
+  );
+
+  document.getElementById("submitBtn").textContent =
+    register ? "Daftar Sekarang" : "Masuk";
+
+  document.getElementById("switchBtn").textContent =
+    register ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+
+  showMessage("");
+}
+
+document.getElementById("switchBtn").onclick = () => {
+  setAuthMode(!isRegister);
 };
 
-const kontenAwal = document.querySelector("main").innerHTML;
+document.getElementById("submitBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const username = document.getElementById("username").value.trim();
 
-document.querySelectorAll("nav button").forEach((tombol) => {
-  tombol.addEventListener("click", () => {
-    const nama = tombol.innerText.trim().split("\n").pop();
+  if (!email || !password) {
+    return showMessage("Email dan password wajib diisi.", true);
+  }
 
-    document.querySelectorAll("nav button").forEach((item) => {
-      item.classList.remove("active");
-    });
+  if (password.length < 6) {
+    return showMessage("Password minimal 6 karakter.", true);
+  }
 
-    tombol.classList.add("active");
+  if (isRegister && !username) {
+    return showMessage("Nama pengguna wajib diisi.", true);
+  }
 
-    document.querySelector("main").innerHTML =
-      nama === "Beranda" ? kontenAwal : halaman[nama];
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Memproses...";
+
+  try {
+    if (isRegister) {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            username: username
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("Pendaftaran berhasil!");
+        await showApp(data.session.user);
+      } else {
+        showMessage("Pendaftaran berhasil. Silakan periksa email untuk verifikasi.");
+      }
+
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      await showApp(data.user);
+    }
+
+  } catch (error) {
+    showMessage(error.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = isRegister ? "Daftar Sekarang" : "Masuk";
+  }
+};
+
+async function showApp(user) {
+  if (!user) return;
+
+  auth.classList.add("hidden");
+  app.classList.remove("hidden");
+
+  document.getElementById("profileName").textContent =
+    "Nama: " + (user.user_metadata?.username || "Pengguna");
+
+  document.getElementById("profileEmail").textContent =
+    "Email: " + user.email;
+
+  document.getElementById("profileId").textContent =
+    "ID: " + user.id;
+
+  showPage("homePage");
+}
+
+function showPage(pageId) {
+  ["homePage", "explorePage", "chatPage", "profilePage"].forEach(id => {
+    document.getElementById(id).classList.toggle(
+      "hidden", id !== pageId
+    );
   });
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === pageId);
+  });
+}
+
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.onclick = () => showPage(btn.dataset.page);
 });
+
+document.getElementById("logoutBtn").onclick = async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  app.classList.add("hidden");
+  auth.classList.remove("hidden");
+  setAuthMode(false);
+};
+
+db.auth.onAuthStateChange((event, session) => {
+  if (session?.user) {
+    showApp(session.user);
+  } else {
+    app.classList.add("hidden");
+    auth.classList.remove("hidden");
+  }
+});
+
+(async () => {
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    await showApp(data.session.user);
+  }
+})();
+
 </script>
+
 </body>
 </html>
-
-
