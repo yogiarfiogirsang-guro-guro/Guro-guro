@@ -4,132 +4,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5262e">
+  <meta name="theme-color" content="#e50914">
   <title>Daftar - Guro-Guro</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <main class="auth-page">
-    <a class="brand auth-brand" href="index.html">GURO-GURO</a>
+  <main class="container page">
+    <div class="section text-center">
+      <a href="index.html" class="logo">GURO-GURO</a>
+      <h2 class="mt-2">Buat Akun Baru</h2>
+      <p class="text-muted">Bergabung dan temukan teman baru!</p>
+    </div>
 
-    <section class="auth-card">
-      <h1>Buat Akun Baru</h1>
-      <p class="muted">Bergabung dan temukan teman baru!</p>
+    <section class="card">
+      <form id="formDaftar">
+        <div class="form-group">
+          <label class="form-label" for="username">Nama pengguna</label>
+          <input class="input" id="username" type="text"
+            placeholder="Contoh: yogie123" minlength="3" maxlength="24"
+            autocomplete="username" required>
+        </div>
 
-      <form id="registerForm">
-        <label for="username">Nama pengguna</label>
-        <input id="username" type="text"
-          placeholder="Contoh: yogi123"
-          minlength="3" maxlength="20" required>
-        <small>3–20 karakter: huruf kecil, angka, atau garis bawah.</small>
+        <div class="form-group">
+          <label class="form-label" for="phone">Nomor HP aktif</label>
+          <input class="input" id="phone" type="tel"
+            placeholder="08xxxxxxxxxx" autocomplete="tel" required>
+        </div>
 
-        <label for="phone">Nomor HP</label>
-        <input id="phone" type="tel"
-          placeholder="08xxxxxxxxxx" required>
+        <div class="form-group">
+          <label class="form-label" for="email">Alamat email</label>
+          <input class="input" id="email" type="email"
+            placeholder="nama@email.com" autocomplete="email" required>
+        </div>
 
-        <label for="email">Email</label>
-        <input id="email" type="email"
-          placeholder="nama@email.com" required>
+        <div class="form-group">
+          <label class="form-label" for="password">Kata sandi</label>
+          <input class="input" id="password" type="password"
+            placeholder="Minimal 8 karakter" minlength="8"
+            autocomplete="new-password" required>
+        </div>
 
-        <label for="password">Kata sandi</label>
-        <input id="password" type="password"
-          placeholder="Minimal 8 karakter"
-          minlength="8" required>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Ulangi kata sandi</label>
+          <input class="input" id="confirmPassword" type="password"
+            placeholder="Masukkan ulang kata sandi"
+            autocomplete="new-password" required>
+        </div>
 
-        <label for="confirmPassword">Ulangi kata sandi</label>
-        <input id="confirmPassword" type="password"
-          placeholder="Ulangi kata sandi"
-          minlength="8" required>
-
-        <button class="btn btn-block" id="submitBtn" type="submit">
+        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">
           Daftar Sekarang
         </button>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
       </form>
-
-      <div id="message" class="notice hidden" role="status"></div>
-
-      <p class="auth-footer">
-        Sudah punya akun? <a href="login.html">Masuk</a>
-      </p>
     </section>
+
+    <div class="text-center mt-2">
+      <p class="text-muted">Sudah punya akun?
+        <a href="login.html" class="text-primary">Masuk</a>
+      </p>
+      <p class="mt-2">
+        <a href="index.html" class="text-muted">Kembali ke Beranda</a>
+      </p>
+    </div>
   </main>
 
   <script>
     const SUPABASE_URL = "https://ccvyeinfpgryclfydvdz.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
-    const WEBSITE_URL =
-      "https://yogiarfiogirsang-guro-guro.github.io/Guro-guro/";
-
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const form = document.getElementById("registerForm");
+
+    const form = document.getElementById("formDaftar");
     const button = document.getElementById("submitBtn");
     const message = document.getElementById("message");
 
-    function showMessage(text, success = false) {
+    function showMessage(text, error = false) {
       message.textContent = text;
-      message.className = "notice " + (success ? "success" : "error");
+      message.style.color = error ? "var(--danger)" : "var(--success)";
     }
 
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
 
       const username = document.getElementById("username").value.trim().toLowerCase();
       const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim().toLowerCase();
+      const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
       const confirmPassword = document.getElementById("confirmPassword").value;
 
-      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-        showMessage("Username harus 3–20 karakter, hanya huruf kecil, angka, dan garis bawah.");
+      if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+        showMessage("Username harus 3–24 karakter dan hanya boleh berisi huruf kecil, angka, atau garis bawah.", true);
         return;
       }
 
-      if (!/^[0-9+()\-\s]{8,20}$/.test(phone)) {
-        showMessage("Nomor HP tidak valid.");
+      if (!phone) {
+        showMessage("Nomor HP wajib diisi.", true);
         return;
       }
 
       if (password.length < 8) {
-        showMessage("Kata sandi minimal 8 karakter.");
+        showMessage("Kata sandi minimal 8 karakter.", true);
         return;
       }
 
       if (password !== confirmPassword) {
-        showMessage("Konfirmasi kata sandi tidak sama.");
+        showMessage("Kata sandi dan ulangi kata sandi tidak sama.", true);
         return;
       }
 
       button.disabled = true;
       button.textContent = "Memproses...";
+      showMessage("");
 
       try {
         const { data, error } = await db.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: WEBSITE_URL,
-            data: { username, phone }
+            data: {
+              username,
+              phone
+            },
+            emailRedirectTo: "https://yogiarfiogirsang-guro-guro.github.io/Guro-guro/"
           }
         });
 
         if (error) throw error;
 
         if (data.session) {
-          showMessage("Pendaftaran berhasil. Mengarahkan ke beranda...", true);
-          window.location.replace(WEBSITE_URL);
+          showMessage("Pendaftaran berhasil. Mengarahkan ke beranda...");
+          window.location.replace("index.html");
           return;
         }
 
-        showMessage(
-          "Pendaftaran berhasil. Silakan periksa email dan tekan tautan verifikasi untuk mengaktifkan akun.",
-          true
-        );
+        showMessage("Pendaftaran berhasil. Silakan buka email kamu dan tekan tautan verifikasi untuk mengaktifkan akun.");
         form.reset();
 
       } catch (error) {
-        console.error(error);
-        showMessage(error.message || "Pendaftaran gagal. Silakan coba kembali.");
+        let errorText = error.message || "Pendaftaran gagal.";
+
+        if (errorText.toLowerCase().includes("already registered")) {
+          errorText = "Email tersebut sudah terdaftar. Silakan masuk.";
+        } else if (errorText.toLowerCase().includes("duplicate key")) {
+          errorText = "Username tersebut sudah digunakan. Silakan pilih username lain.";
+        }
+
+        showMessage(errorText, true);
       } finally {
         button.disabled = false;
         button.textContent = "Daftar Sekarang";
