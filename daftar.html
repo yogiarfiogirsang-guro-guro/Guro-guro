@@ -2,87 +2,425 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daftar - Guro-Guro</title>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f5f5f7;
-  font-family:Arial,sans-serif;
-  color:#222;
-}
-.container{
-  max-width:430px;
-  margin:40px auto;
-  padding:25px;
-}
-.logo{
-  color:#e5262e;
-  font-size:28px;
-  font-weight:bold;
-  text-align:center;
-  margin-bottom:35px;
-}
-h2{text-align:center}
-p{text-align:center;color:#777;font-size:14px}
-label{display:block;margin:18px 0 7px}
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid #ddd;
-  border-radius:10px;
-  font-size:15px;
-}
-button{
-  width:100%;
-  padding:15px;
-  margin-top:25px;
-  border:0;
-  border-radius:10px;
-  background:#e5262e;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-}
-a{color:#e5262e;text-decoration:none}
-.footer{text-align:center;margin-top:25px;font-size:14px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e5262e">
+  <title>Daftar Akun - Guro-Guro</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: #f5f5f7;
+      color: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      margin: 25px auto;
+    }
+
+    .logo {
+      margin-bottom: 28px;
+      color: #e5262e;
+      font-size: 29px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .card {
+      padding: 25px 22px;
+      background: white;
+      border-radius: 17px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    }
+
+    h2 {
+      margin: 0 0 9px;
+      text-align: center;
+      font-size: 23px;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 17px 0 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #e5262e;
+      box-shadow: 0 0 0 2px rgba(229,38,46,.08);
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #e5262e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: #eaf8ef;
+      color: #176b35;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42323;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #777;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    a {
+      color: #e5262e;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back {
+      display: block;
+      margin-top: 20px;
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-  <div class="logo">GURO-GURO</div>
+  <div class="container">
 
-  <h2>Buat Akun Baru</h2>
-  <p>Bergabung dan temukan teman baru!</p>
+    <div class="logo">GURO-GURO</div>
 
-  <form id="formDaftar">
-    <label>Nama pengguna</label>
-    <input type="text" placeholder="Masukkan nama pengguna" required>
+    <div class="card">
+      <h2>Buat Akun Baru</h2>
+      <p class="subtitle">
+        Bergabung dan temukan teman, cerita, serta komunitas baru.
+      </p>
 
-    <label>Nomor HP aktif</label>
-    <input type="tel" placeholder="08xxxxxxxxxx" required>
+      <form id="formDaftar">
 
-    <label>Email</label>
-    <input type="email" placeholder="Masukkan email" required>
+        <label for="username">Nama pengguna</label>
+        <input
+          id="username"
+          type="text"
+          placeholder="Contoh: yogi123"
+          minlength="3"
+          maxlength="20"
+          autocomplete="username"
+          required
+        >
+        <div class="hint">
+          3–20 karakter. Gunakan huruf kecil, angka, dan garis bawah (_).
+        </div>
 
-    <label>Kata sandi</label>
-    <input type="password" placeholder="Minimal 8 karakter" minlength="8" required>
+        <label for="phone">Nomor HP aktif</label>
+        <input
+          id="phone"
+          type="tel"
+          placeholder="08xxxxxxxxxx"
+          maxlength="20"
+          autocomplete="tel"
+          required
+        >
 
-    <button type="submit">Daftar Sekarang</button>
-  </form>
+        <label for="email">Alamat email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="nama@email.com"
+          autocomplete="email"
+          required
+        >
 
-  <div class="footer">
-    Sudah punya akun? <a href="login.html">Login</a>
+        <label for="password">Kata sandi</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Minimal 8 karakter"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirmPassword">Ulangi kata sandi</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          placeholder="Masukkan ulang kata sandi"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+
+        <button id="submitBtn" type="submit">
+          Daftar Sekarang
+        </button>
+
+      </form>
+
+      <div id="message" class="message" role="status"></div>
+
+      <div class="footer">
+        Sudah punya akun?
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+
+    <a class="back" href="index.html">
+      ← Kembali ke Beranda
+    </a>
+
   </div>
-</div>
 
-<script>
-document.getElementById("formDaftar").addEventListener("submit",function(e){
-  e.preventDefault();
-  alert("Tampilan pendaftaran berhasil diuji. Sistem akun akan kita hubungkan ke database.");
-});
-</script>
+  <script>
+    // KONFIGURASI SUPABASE
+    const SUPABASE_URL =
+      "https://ccvyeinfpgryclfydvdz.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_DLEQWuDVwIkeGywUKkPcPA_DB6uzhHl";
+
+    const WEBSITE_URL =
+      "https://yogiarfiogirsang-guro-guro.github.io/Guro-guro/";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("formDaftar");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    let busy = false;
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function setLoading(loading) {
+      busy = loading;
+      submitBtn.disabled = loading;
+      submitBtn.textContent = loading
+        ? "Memproses pendaftaran..."
+        : "Daftar Sekarang";
+    }
+
+    // Jika pengguna sudah login, arahkan ke beranda.
+    async function checkExistingSession() {
+      const { data, error } = await db.auth.getSession();
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      if (data.session) {
+        window.location.replace(WEBSITE_URL);
+      }
+    }
+
+    checkExistingSession();
+
+    // PROSES PENDAFTARAN
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (busy) return;
+
+      const username = document
+        .getElementById("username")
+        .value.trim()
+        .toLowerCase();
+
+      const phone = document
+        .getElementById("phone")
+        .value.trim();
+
+      const email = document
+        .getElementById("email")
+        .value.trim()
+        .toLowerCase();
+
+      const password = document
+        .getElementById("password")
+        .value;
+
+      const confirmPassword = document
+        .getElementById("confirmPassword")
+        .value;
+
+      // VALIDASI USERNAME
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        showMessage(
+          "Username harus 3–20 karakter dan hanya boleh berisi huruf kecil, angka, atau garis bawah (_).",
+          "error"
+        );
+        return;
+      }
+
+      // VALIDASI NOMOR HP
+      if (!/^[0-9+()\-\s]{8,20}$/.test(phone)) {
+        showMessage(
+          "Nomor HP tidak valid. Periksa kembali nomor yang kamu masukkan.",
+          "error"
+        );
+        return;
+      }
+
+      // VALIDASI EMAIL
+      if (!email || !email.includes("@")) {
+        showMessage(
+          "Masukkan alamat email yang valid.",
+          "error"
+        );
+        return;
+      }
+
+      // VALIDASI PASSWORD
+      if (password.length < 8) {
+        showMessage(
+          "Kata sandi minimal harus 8 karakter.",
+          "error"
+        );
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage(
+          "Konfirmasi kata sandi tidak sama.",
+          "error"
+        );
+        return;
+      }
+
+      setLoading(true);
+      message.className = "message";
+
+      try {
+        const { data, error } = await db.auth.signUp({
+          email: email,
+          password: password,
+
+          options: {
+            emailRedirectTo: WEBSITE_URL,
+
+            data: {
+              username: username,
+              phone: phone
+            }
+          }
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        // Jika Supabase langsung memberikan sesi.
+        if (data.session) {
+          showMessage(
+            "Pendaftaran berhasil! Mengarahkan ke Guro-Guro...",
+            "success"
+          );
+
+          window.location.replace(WEBSITE_URL);
+          return;
+        }
+
+        // Jika email harus diverifikasi terlebih dahulu.
+        showMessage(
+          "Pendaftaran berhasil! Silakan buka email kamu dan tekan tombol konfirmasi dari Supabase. Setelah email terverifikasi, kamu akan diarahkan kembali ke Guro-Guro. Jika email tidak ditemukan, periksa folder Spam.",
+          "success"
+        );
+
+        form.reset();
+
+      } catch (error) {
+        console.error("Kesalahan pendaftaran:", error);
+
+        let errorText = error.message ||
+          "Pendaftaran gagal. Silakan coba kembali.";
+
+        if (
+          errorText.toLowerCase().includes("duplicate") ||
+          errorText.toLowerCase().includes("unique")
+        ) {
+          errorText =
+            "Username tersebut sudah digunakan. Silakan pilih username lain.";
+        }
+
+        showMessage(errorText, "error");
+
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
 </body>
 </html>
