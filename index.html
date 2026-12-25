@@ -2,51 +2,121 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guro-Guro</title>
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    header {
-      padding: 25px;
-      color: #ff3030;
-      font-size: 28px;
-      font-weight: bold;
-    }
-
-    main {
-      padding: 20px;
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      margin: 12px 0;
-      border: 0;
-      border-radius: 12px;
-      background: #e52525;
-      color: white;
-      font-size: 17px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guro-Guro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#222;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#e5262e;color:white;padding:20px;border-radius:0 0 22px 22px}
+.brand{font-size:25px;font-weight:bold}
+.subtitle{font-size:13px;margin-top:5px}
+.search{margin-top:20px;background:white;color:#888;padding:14px;border-radius:12px}
+main{padding:18px}
+h2{font-size:19px}
+.section{display:flex;justify-content:space-between;align-items:center}
+.room{background:white;padding:15px;margin:12px 0;border-radius:15px;box-shadow:0 2px 8px #0000000a}
+.room-title{font-weight:bold;font-size:16px}
+.room-info{font-size:13px;color:#777;margin-top:8px}
+.live{color:#e5262e;font-size:12px;font-weight:bold}
+.join{background:#e5262e;color:white;border:0;padding:9px 17px;border-radius:9px;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 3px;border-top:1px solid #eee}
+nav button{border:0;background:none;color:#777;font-size:12px}
+nav button.active{color:#e5262e;font-weight:bold}
+</style>
 </head>
 <body>
-  <header>GURO-GURO</header>
-  <main>
-    <h2>Temukan teman baru!</h2>
-    <p>Ngobrol, bermain, dan bergabung dengan komunitas.</p>
-    <button>Beranda</button>
-    <button>Chat</button>
-    <button>Jelajahi</button>
-    <button>Profil</button>
-  </main>
+<header>
+<div class="brand">GURO-GURO</div>
+<div class="subtitle">Temukan teman, cerita, dan komunitasmu.</div>
+<div class="search">⌕ Cari teman, room, atau komunitas...</div>
+</header>
+
+<main>
+<div class="section">
+<h2>Room aktif</h2>
+<span class="live">● LIVE</span>
+</div>
+
+<div class="room">
+<div class="room-title">🎮 Mabar Mobile Legends</div>
+<div class="room-info">Yogie dan 8 anggota lainnya</div>
+<button class="join">Gabung Room</button>
+</div>
+
+<div class="room">
+<div class="room-title">☕ Santai dan ngobrol</div>
+<div class="room-info">12 orang sedang bergabung</div>
+<button class="join">Gabung Room</button>
+</div>
+
+<div class="room">
+<div class="room-title">🤝 Cari teman baru</div>
+<div class="room-info">Temukan teman untuk berbagi cerita</div>
+<button class="join">Gabung Room</button>
+</div>
+
+<h2>Rekomendasi komunitas</h2>
+<div class="room">
+<div class="room-title">Komunitas Gamer Indonesia</div>
+<div class="room-info">Tempat berkumpul para gamer.</div>
+</div>
+</main>
+
+<nav>
+<button class="active">⌂<br>Beranda</button>
+<button>⌕<br>Jelajahi</button>
+<button>▢<br>Chat</button>
+<button>♙<br>Profil</button>
+</nav>
+
+
+<script>
+const halaman = {
+  Beranda: `
+    <h2>Selamat datang di Guro-Guro!</h2>
+    <p>Temukan teman dan komunitas baru.</p>
+  `,
+  Jelajahi: `
+    <h2>Jelajahi</h2>
+    <div class="room">Cari teman baru</div>
+    <div class="room">Temukan komunitas</div>
+    <div class="room">Temukan room aktif</div>
+  `,
+  Chat: `
+    <h2>Pesan</h2>
+    <div class="room">Belum ada percakapan.</div>
+  `,
+  Profil: `
+    <h2>Profil Saya</h2>
+    <div class="room">
+      <h3>Pengguna Guro-Guro</h3>
+      <p>ID: Belum terdaftar</p>
+      <p>Level: Pemula</p>
+    </div>
+  `
+};
+
+const kontenAwal = document.querySelector("main").innerHTML;
+
+document.querySelectorAll("nav button").forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    const nama = tombol.innerText.trim().split("\n").pop();
+
+    document.querySelectorAll("nav button").forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    tombol.classList.add("active");
+
+    document.querySelector("main").innerHTML =
+      nama === "Beranda" ? kontenAwal : halaman[nama];
+  });
+});
+</script>
+</body>
+</html>
+
+  
 </body>
 </html>

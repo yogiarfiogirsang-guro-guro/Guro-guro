@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar - Guro-Guro</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f5f5f7;
+  font-family:Arial,sans-serif;
+  color:#222;
+}
+.container{
+  max-width:430px;
+  margin:40px auto;
+  padding:25px;
+}
+.logo{
+  color:#e5262e;
+  font-size:28px;
+  font-weight:bold;
+  text-align:center;
+  margin-bottom:35px;
+}
+h2{text-align:center}
+p{text-align:center;color:#777;font-size:14px}
+label{display:block;margin:18px 0 7px}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:15px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:25px;
+  border:0;
+  border-radius:10px;
+  background:#e5262e;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+a{color:#e5262e;text-decoration:none}
+.footer{text-align:center;margin-top:25px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">GURO-GURO</div>
+
+  <h2>Buat Akun Baru</h2>
+  <p>Bergabung dan temukan teman baru!</p>
+
+  <form id="formDaftar">
+    <label>Nama pengguna</label>
+    <input type="text" placeholder="Masukkan nama pengguna" required>
+
+    <label>Nomor HP aktif</label>
+    <input type="tel" placeholder="08xxxxxxxxxx" required>
+
+    <label>Email</label>
+    <input type="email" placeholder="Masukkan email" required>
+
+    <label>Kata sandi</label>
+    <input type="password" placeholder="Minimal 8 karakter" minlength="8" required>
+
+    <button type="submit">Daftar Sekarang</button>
+  </form>
+
+  <div class="footer">
+    Sudah punya akun? <a href="login.html">Login</a>
+  </div>
+</div>
+
+<script>
+document.getElementById("formDaftar").addEventListener("submit",function(e){
+  e.preventDefault();
+  alert("Tampilan pendaftaran berhasil diuji. Sistem akun akan kita hubungkan ke database.");
+});
+</script>
+</body>
+</html>
